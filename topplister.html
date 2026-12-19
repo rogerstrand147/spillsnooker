@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="no"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Ikke indeksert før treningsappen er lansert. Bytt til index,follow og legg siden i sitemap.xml ved lansering. -->
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://spillsnooker.no/topplister.html">
+<title>Topplister &middot; spillsnooker.no</title>
+<meta name="description" content="Høyeste break og flest treningstimer blant snookerspillere i Norge.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0C0E0D">
+<style>
+:root{
+ --svart:#0C0E0D; --flate:#161B18; --hevet:#1D2320; --kant:#2A322D;
+ --filt:#157F4C; --filt-lys:#2FA86D; --filt-mork:#0E5533;
+ --lampe:#E07A4D; --lampe-lys:#F0A181; --gul:#E8C33D;
+ --elfenben:#EDEFEA; --dempet:#9AA39C; --svak:#858E88;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--svart);color:var(--elfenben);
+ font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+ font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+a{color:var(--filt-lys)}
+.toppmeny{position:sticky;top:0;z-index:50;background:rgba(12,14,13,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--kant)}
+.toppmeny .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
+.toppmeny .hjem{color:var(--elfenben);text-decoration:none;font-weight:700;font-size:.98rem;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.toppmeny .hjem i{width:18px;height:18px;background:url(favicon.svg) center/contain no-repeat;display:inline-block}
+.toppmeny .hjem .g{color:var(--filt-lys)}
+.toppmeny .hjem .d{color:var(--dempet)}
+.toppmeny nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.toppmeny nav a{color:var(--dempet);text-decoration:none;font-size:.85rem;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.toppmeny nav a:hover{color:var(--elfenben);background:var(--hevet)}
+.toppmeny nav a.hoved{color:var(--elfenben);border:1px solid var(--kant)}
+@media(max-width:480px){.toppmeny nav a.valgfri{display:none}}
+header{padding:28px 0 8px;background:radial-gradient(ellipse 950px 420px at 50% -10%,rgba(21,127,76,.22),transparent 66%)}
+.merk{font-size:.74rem;text-transform:uppercase;letter-spacing:.16em;color:var(--filt-lys);font-weight:650;margin-top:26px}
+h1{font-size:clamp(1.9rem,4.4vw,2.75rem);line-height:1.1;letter-spacing:-.03em;font-weight:700;margin-top:8px}
+.led{color:var(--dempet);font-size:1.04rem;margin-top:14px;max-width:62ch}
+main{display:flex;flex-wrap:wrap;gap:40px;padding:30px 0 56px}
+.liste{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:18px}
+aside{flex:1 1 280px;display:flex;flex-direction:column;gap:16px}
+.styring{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.bryter{display:inline-grid;grid-auto-flow:column;gap:4px;background:var(--flate);border:1px solid var(--kant);border-radius:12px;padding:4px;align-items:center}
+.bryter button,.periode button{height:44px;padding:0 18px;border-radius:9px;border:1.5px solid transparent;background:transparent;color:var(--dempet);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.bryter button[aria-pressed=true],.periode button[aria-checked=true]{border-color:var(--lampe);background:rgba(224,122,77,.14);color:var(--lampe-lys)}
+.bryter select{height:44px;border-radius:9px;border:1px solid var(--kant);background:var(--hevet);color:var(--elfenben);font:inherit;font-size:.9rem;padding:0 10px;max-width:15rem}
+.faner{display:flex;gap:24px}
+.faner button{height:44px;padding:0;background:transparent;border:0;border-bottom:2px solid transparent;color:var(--svak);font:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
+.faner button[aria-selected=true]{color:var(--elfenben);border-bottom-color:var(--filt-lys)}
+.periode{display:flex;gap:8px}
+.periode button{height:36px;border:1px solid var(--kant);background:var(--flate);font-size:.85rem}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--filt-lys);outline-offset:2px}
+.tabell{overflow-x:auto;background:var(--flate);border:1px solid var(--kant);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th{background:var(--hevet);text-align:left;color:var(--svak);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:12px 16px}
+td{padding:14px 16px;border-top:1px solid var(--kant);vertical-align:middle}
+td.plass{color:var(--svak);width:48px}
+td.navn{font-weight:600}
+td.navn.anonym{font-weight:400;color:var(--dempet)}
+td.svak{color:var(--dempet)}
+th.tall,td.tall{text-align:right}
+td.tall{font-size:1.25rem;font-weight:700}
+.merke{display:block;font-size:.72rem;font-weight:600}
+.merke.gul{color:var(--gul)}
+.merke.filt{color:var(--filt-lys)}
+.melding{padding:22px 16px;color:var(--dempet)}
+.fotnote{font-size:.88rem;color:var(--svak);max-width:68ch}
+.kort{background:var(--flate);border:1px solid var(--kant);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.kort .etikett{font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--filt-lys)}
+.kort .stort{font-size:2.1rem;font-weight:700;line-height:1.1}
+.kort .under{font-size:.88rem;color:var(--svak)}
+.kort h2{font-size:1.1rem;letter-spacing:-.01em}
+.kort p{font-size:.95rem;color:var(--dempet)}
+@media(max-width:560px){
+ th.klubb,td.klubb,th.detalj,td.detalj{display:none}
+ .bryter{grid-auto-flow:row;width:100%}
+ .bryter select{max-width:none}
+}
+footer{margin-top:20px;padding:34px 0 50px;border-top:1px solid var(--kant);color:var(--svak);font-size:.82rem;line-height:1.6}
+footer p{margin-top:8px;max-width:70ch}
+</style>
+<script data-goatcounter="https://spillsnooker.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head><body>
+<div class="toppmeny"><div class="wrap">
+ <a class="hjem" href="index.html"><i aria-hidden="true"></i><span>spill<span class="g">snooker</span><span class="d">.no</span></span></a>
+ <nav aria-label="Hovedmeny"><a class="valgfri" href="index.html#klubber">Finn et sted</a><a class="hoved" href="topplister.html" aria-current="page">Topplister</a><a class="valgfri" href="index.html#klubbdrift">For klubbene</a></nav>
+</div></div>
+<header><div class="wrap">
+ <div class="merk" id="maaned">&nbsp;</div>
+ <h1>Topplister</h1>
+ <p class="led">Høyeste break og flest treningstimer blant snookerspillere i Norge. Turneringsbreaks er verifisert. Treningsbreaks er egenrapporterte.</p>
+</div></header>
+<div class="wrap"><main>
+ <section class="liste" aria-label="Toppliste">
+  <div class="styring">
+   <div class="bryter" role="group" aria-label="Vis">
+    <button type="button" id="vis-norge" aria-pressed="true">Norge</button>
+    <label class="skjult-label" for="klubbvalg" style="position:absolute;left:-9999px">Klubb</label>
+    <select id="klubbvalg"><option value="">Velg klubb</option></select>
+   </div>
+   <div class="faner" role="tablist" aria-label="Liste">
+    <button type="button" role="tab" data-fane="turnering" aria-selected="true">Turnering</button>
+    <button type="button" role="tab" data-fane="trening" aria-selected="false">Trening</button>
+    <button type="button" role="tab" data-fane="timer" aria-selected="false">Timer</button>
+   </div>
+  </div>
+  <div class="periode" role="radiogroup" aria-label="Periode" id="periode">
+   <button type="button" role="radio" data-periode="sesong" aria-checked="true" id="sesongknapp">Denne sesongen</button>
+   <button type="button" role="radio" data-periode="alltid" aria-checked="false">Gjennom tidene</button>
+  </div>
+  <div class="tabell" aria-live="polite">
+   <table>
+    <thead><tr id="hode"></tr></thead>
+    <tbody id="rader"><tr><td class="melding" colspan="5">Laster …</td></tr></tbody>
+   </table>
+  </div>
+  <p class="fotnote" id="fotnote"></p>
+ </section>
+ <aside>
+  <div class="kort" aria-labelledby="akt-tittel">
+   <div class="etikett" id="akt-tittel">Norge</div>
+   <div><div class="stort" id="akt-timer">–</div><div class="under">timer trent</div></div>
+   <div><div class="stort" id="akt-okter">–</div><div class="under">treningsøkter</div></div>
+   <div><div class="stort" id="akt-rekorder">–</div><div class="under">nye personlige rekorder</div></div>
+   <div class="under" id="akt-note">Samlet for alle med konto, uten navn.</div>
+  </div>
+  <div class="kort">
+   <h2>Før breakene dine</h2>
+   <p>I treningsappen logger du break og trening og følger egne mål. Du velger selv om navnet ditt skal stå på topplistene. Appen er under utvikling.</p>
+  </div>
+ </aside>
+</main></div>
+<footer><div class="wrap">
+ <div><a href="index.html">Forsiden</a></div>
+ <p>Tallene kommer fra treningsappen og CueScore. Spillere står med navn bare hvis de selv har valgt det.</p>
+ <p>Dette er ikke et offisielt nettsted for Norges Biljardforbund.</p>
+</div></footer>
+<script>
+(function () {
+  // Offentlig adresse og offentlig nøkkel. Nøkkelen gir bare lesetilgang til de offentlige
+  // visningene. Tilgangen styres av reglene i databasen, ikke av nøkkelen.
+  var URL = 'https://jxfrimjxdynlgscqbhui.supabase.co/rest/v1/'
+  var KEY = 'sb_publishable_BwlzDmJMZ97RjgEkdE4xbQ_37WGTgbg'
+  var MAKS = 50
+
+  var naa = new Date()
+  var maanedNavn = naa.toLocaleDateString('nb-NO', { month: 'long' })
+  var maanedStart = naa.getFullYear() + '-' + String(naa.getMonth() + 1).padStart(2, '0') + '-01'
+  var sesongStart = naa.getMonth() >= 7 ? naa.getFullYear() : naa.getFullYear() - 1
+  var sesong = sesongStart + '/' + String((sesongStart + 1) % 100).padStart(2, '0')
+
+  var tilstand = { klubb: '', fane: 'turnering', periode: 'sesong' }
+  var klubber = {}
+  var $ = function (id) { return document.getElementById(id) }
+
+  $('maaned').textContent = maanedNavn.charAt(0).toUpperCase() + maanedNavn.slice(1) + ' ' + naa.getFullYear()
+  $('sesongknapp').textContent = 'Sesong ' + sesong
+
+  function hent(sti) {
+    return fetch(URL + sti, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json() })
+  }
+
+  // Lager et element med ren tekst. Navn kommer fra brukerne og settes aldri inn som HTML.
+  function el(tag, tekst, klasse) {
+    var e = document.createElement(tag)
+    if (tekst != null) e.textContent = tekst
+    if (klasse) e.className = klasse
+    return e
+  }
+
+  function timer(n) { return Number(n).toLocaleString('nb-NO', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }
+  function dato(iso, presisjon) {
+    if (presisjon === 'aar') return 'ca. ' + iso.slice(0, 4)
+    var d = new Date(iso + 'T12:00:00')
+    return d.toLocaleDateString('nb-NO', { day: 'numeric', month: 'short', year: 'numeric' })
+  }
+
+  var oppsett = {
+    turnering: {
+      hode: ['#', 'Spiller', 'Klubb', 'Turnering', 'Break'],
+      sti: function () {
+        var p = tilstand.periode === 'sesong' ? sesong : 'alltid'
+        return 'leaderboard_tournament_best?select=points,break_date,break_date_precision,named,player_name,club_name,tournament_name,source,cuescore_match_url' +
+          '&period=eq.' + encodeURIComponent(p) + '&order=points.desc,break_date.asc&limit=' + MAKS
+      },
+      rad: function (r) {
+        var detalj = el('td', null, 'svak detalj')
+        detalj.appendChild(document.createTextNode([r.tournament_name, dato(r.break_date, r.break_date_precision)].filter(Boolean).join(' · ')))
+        if (r.cuescore_match_url && /^https:\/\/(www\.)?cuescore\.com\//i.test(r.cuescore_match_url)) {
+          detalj.appendChild(document.createTextNode(' '))
+          var a = el('a', 'CueScore'); a.href = r.cuescore_match_url; a.rel = 'noopener'; a.target = '_blank'
+          detalj.appendChild(a)
+        }
+        var verdi = el('td', String(r.points), 'tall')
+        verdi.appendChild(el('span', r.source === 'cuescore' ? 'CueScore' : 'verifisert', 'merke filt'))
+        return [
+          el('td', r.named ? r.player_name : 'Spiller i ' + (r.club_name || 'ukjent klubb'), r.named ? 'navn' : 'navn anonym'),
+          el('td', r.club_name || '', 'svak klubb'), detalj, verdi]
+      },
+      fotnote: 'Verifiserte turneringsbreaks. Fra CueScore kommer breaks fra 25 og opp. Spillere som ikke har valgt å stå med navn, vises som «Spiller i <klubb>».'
+    },
+    trening: {
+      hode: ['#', 'Spiller', 'Klubb', 'Dato', 'Break'],
+      sti: function () {
+        return 'leaderboard_training_best?select=points,break_date,player_name,club_name&month=eq.' + maanedStart +
+          '&order=points.desc,break_date.asc&limit=' + MAKS
+      },
+      rad: function (r) {
+        var verdi = el('td', String(r.points), 'tall')
+        verdi.appendChild(el('span', 'egenrapportert', 'merke gul'))
+        return [el('td', r.player_name, 'navn'), el('td', r.club_name || '', 'svak klubb'), el('td', dato(r.break_date), 'svak detalj'), verdi]
+      },
+      fotnote: 'Beste treningsbreak per spiller i ' + maanedNavn + '. Treningsbreaks er egenrapporterte og kontrolleres ikke.'
+    },
+    timer: {
+      hode: ['#', 'Spiller', 'Klubb', 'Økter', 'Timer'],
+      sti: function () {
+        return 'leaderboard_training_hours?select=player_name,club_name,hours,sessions&month=eq.' + maanedStart +
+          '&order=hours.desc&limit=' + MAKS
+      },
+      rad: function (r) {
+        return [el('td', r.player_name, 'navn'), el('td', r.club_name || '', 'svak klubb'), el('td', String(r.sessions), 'svak detalj'), el('td', timer(r.hours), 'tall')]
+      },
+      fotnote: 'Treningstimer ført i treningsappen i ' + maanedNavn + '.'
+    }
+  }
+
+  function visListe() {
+    var o = oppsett[tilstand.fane]
+    var hode = $('hode'); hode.textContent = ''
+    o.hode.forEach(function (t, i) {
+      var th = el('th', t)
+      if (i === 2) th.className = 'klubb'
+      if (i === 3) th.className = 'detalj'
+      if (i === 4) th.className = 'tall'
+      hode.appendChild(th)
+    })
+    $('periode').hidden = tilstand.fane !== 'turnering'
+    $('fotnote').textContent = o.fotnote + ' Bare spillere som har valgt å stå med navn, vises med navn.'
+    var tbody = $('rader')
+    tbody.textContent = ''
+    var sti = o.sti() + (tilstand.klubb ? '&club_id=eq.' + encodeURIComponent(tilstand.klubb) : '')
+    hent(sti).then(function (rader) {
+      tbody.textContent = ''
+      if (!rader.length) {
+        var tr = el('tr'); var td = el('td', 'Ingen på denne lista ennå.', 'melding'); td.colSpan = 5; tr.appendChild(td); tbody.appendChild(tr)
+        return
+      }
+      rader.forEach(function (r, i) {
+        var tr = el('tr')
+        tr.appendChild(el('td', String(i + 1), 'plass'))
+        o.rad(r).forEach(function (td) { tr.appendChild(td) })
+        tbody.appendChild(tr)
+      })
+    }).catch(function () {
+      tbody.textContent = ''
+      var tr = el('tr'); var td = el('td', 'Topplista kunne ikke hentes akkurat nå. Prøv igjen senere.', 'melding'); td.colSpan = 5; tr.appendChild(td); tbody.appendChild(tr)
+    })
+  }
+
+  function visAktivitet() {
+    var navn = tilstand.klubb ? klubber[tilstand.klubb] : 'Norge'
+    $('akt-tittel').textContent = navn + ' i ' + maanedNavn
+    var sti = 'activity_summary?select=hours,sessions,new_personal_records&month=eq.' + maanedStart +
+      (tilstand.klubb ? '&scope=eq.klubb&club_id=eq.' + encodeURIComponent(tilstand.klubb) : '&scope=eq.norge')
+    hent(sti).then(function (rader) {
+      var a = rader[0]
+      $('akt-timer').textContent = a ? timer(a.hours) : '0'
+      $('akt-okter').textContent = a ? String(a.sessions) : '0'
+      $('akt-rekorder').textContent = a ? String(a.new_personal_records) : '0'
+      $('akt-note').textContent = tilstand.klubb && !a
+        ? 'Klubbtall vises først når minst tre spillere har vært aktive i klubben denne måneden.'
+        : 'Samlet for alle med konto, uten navn.'
+    }).catch(function () {
+      $('akt-timer').textContent = $('akt-okter').textContent = $('akt-rekorder').textContent = '–'
+    })
+  }
+
+  function oppdater() {
+    $('vis-norge').setAttribute('aria-pressed', String(!tilstand.klubb))
+    $('klubbvalg').value = tilstand.klubb
+    document.querySelectorAll('.faner button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.fane === tilstand.fane)) })
+    document.querySelectorAll('.periode button').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.periode === tilstand.periode)) })
+    visListe()
+    visAktivitet()
+  }
+
+  $('vis-norge').addEventListener('click', function () { tilstand.klubb = ''; oppdater() })
+  $('klubbvalg').addEventListener('change', function (e) { tilstand.klubb = e.target.value; oppdater() })
+  document.querySelectorAll('.faner button').forEach(function (b) {
+    b.addEventListener('click', function () { tilstand.fane = b.dataset.fane; oppdater() })
+  })
+  document.querySelectorAll('.periode button').forEach(function (b) {
+    b.addEventListener('click', function () { tilstand.periode = b.dataset.periode; oppdater() })
+  })
+
+  hent('clubs?select=id,name&order=name').then(function (rader) {
+    var valg = $('klubbvalg')
+    rader.forEach(function (k) {
+      klubber[k.id] = k.name
+      var o = el('option', k.name); o.value = k.id; valg.appendChild(o)
+    })
+  }).catch(function () {})
+
+  oppdater()
+})()
+</script>
+</body></html>
